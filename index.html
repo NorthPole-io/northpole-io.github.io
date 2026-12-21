@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>North Pole drawing machine</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#121211;--up:#1a1a18;--ln:#383834;--ink:#efeee9;--dim:#a5a49d;--red:#ff4b3a}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Geist,Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(32px,4vw,44px)}h3{font-size:22px;line-height:1.2}
+p{margin:.7em 0;max-width:62ch}a{color:inherit;text-underline-offset:4px}b{font-weight:600}
+.in{max-width:1240px;margin:auto;padding-inline:max(4vw,18px)}section{border-top:1px solid var(--ln);padding-block:clamp(48px,7vw,96px)}
+button,.btn{font:500 16px/1.2 Geist,Inter,system-ui,sans-serif;min-height:44px;padding:11px 20px;border:1px solid #5a5a54;border-radius:99px;background:none;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}.main{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+svg{display:block;width:100%;height:auto;fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;stroke-width:1.2;overflow:hidden}svg text{fill:var(--ink);stroke:none;font:500 14px Geist,Inter,system-ui,sans-serif}.q{fill:var(--dim)!important}.r{stroke:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+header{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;padding-block:20px}header .logo{display:flex;gap:12px;align-items:center;margin-right:auto;font-weight:600;text-decoration:none}header .logo svg{width:32px}header a{min-height:44px;display:flex;align-items:center;text-decoration:none}header a:not(.logo){color:var(--dim)}header a:hover{color:var(--ink)}
+.hero{border:0;padding-top:0}.stage{border:1px solid var(--ln);background:var(--up)}
+.under{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 48px;margin-top:28px;align-items:start}.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.under p{margin-top:0;color:var(--dim)}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:48px 0 0;border-top:1px solid var(--ln)}.spec div{padding:16px 16px 0 0}.spec dt{color:var(--dim);font-size:15px}.spec dd{margin:2px 0 0;font-size:19px}
+@media(max-width:760px){.under{grid-template-columns:minmax(0,1fr)}.spec{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="in"><header><a class="logo" href="#top"><svg viewBox="-16 -16 32 32" aria-hidden="true"><path stroke-width="2" d="M0-14V14M-12-7 12 7M12-7-12 7M-4-11 0-7 4-11M-4 11 0 7 4 11"/></svg>North Pole Toy Shop</a><a href="#steps">Set up</a><a href="#patterns">Patterns</a><a href="#fixes">Fixes</a></header></div>
+<section class="hero" id="top"><div class="in"><div class="stage"><svg id="hero" viewBox="0 0 960 500" role="img" aria-label="A line drawing of the machine, plotting a Christmas pattern">
+<path d="M170 110H790V480H170Z" stroke="#5a5a54"/><g id="ink"></g>
+<g fill="#1a1a18"><path d="M70 42H890V74H70Z"/><path d="M70 53H890M70 63H890" stroke="#6b6b65"/><rect x="46" y="28" width="60" height="60"/><rect x="854" y="28" width="60" height="60"/><circle cx="76" cy="58" r="18"/><circle cx="884" cy="58" r="18"/><circle cx="76" cy="58" r="4"/><circle cx="884" cy="58" r="4"/>
+<g id="car"><g id="arm"><path d="M-10-460H10V-16H-10Z"/><path d="M0-460V-16" stroke="#6b6b65"/><path d="M-16-30H16V-10H-16Z"/><circle r="8" fill="none" stroke="#ff4b3a" stroke-width="2"/><circle r="2" fill="#ff4b3a" stroke="none"/></g><rect x="-24" y="34" width="48" height="48"/><path d="M0 46V70M-10 52 10 64M10 52-10 64"/></g></g></svg></div>
+<div class="under"><h1>The AxiDraw Legacy V/3 A/3 North Pole Edition</h1><div><p>A robot arm that holds a real pen. The elves have already put yours together. Install two free programs on your computer and it can start drawing.</p><div class="acts"><a class="btn main" href="#steps">Set up your computer</a><button id="again">Draw another</button><button id="pause">Pause</button></div></div></div>
+<dl class="spec"><div><dt>Drawing area</dt><dd>11 × 17 inches</dd></div><div><dt>Pen lifter</dt><dd>Coreless motor</dd></div><div><dt>Works with</dt><dd>Pens you already have</dd></div><div><dt>Built at</dt><dd>90° north</dd></div></dl></div></section>
+
+<style>.note .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px}.note .say{font-size:clamp(19px,2vw,23px);line-height:1.5}.note .say p:first-child{margin-top:0}.note svg{width:150px;margin-top:8px}@media(max-width:760px){.note .in{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="note"><div class="in"><h2>A note from Santa</h2><div class="say"><p>Ho ho hello, artists!</p><p>The elves use a drawing machine just like this one for gift tags. It never gets tired, it never spills the cocoa, and it can draw the same snowflake a hundred times without grumbling. I can't say the same for the elves.</p><p>We built yours and set it up while you were asleep. But even my elves can't guess the password to your computer, so the last part is up to you.</p><p>The machine is good at holding the pen. Thinking up what to draw is your job. Take turns, ask a grown-up to help with the downloads, and draw something for somebody you love.</p><svg viewBox="0 0 150 56" role="img" aria-label="Signed, Santa"><path class="r" stroke-width="2.4" d="M36 12C28 2 10 6 13 17 16 27 35 25 33 37 31 49 10 47 6 38M58 32C50 24 40 32 43 41 46 48 57 44 58 32 57 42 59 46 65 43 70 40 70 33 71 31 71 38 70 43 70 45 72 36 80 28 84 33 87 38 82 46 88 45 96 43 98 24 100 12 97 28 95 44 101 45 107 45 109 40 111 37M92 25H110M127 32C119 24 109 32 112 41 115 48 126 44 127 32 126 42 128 48 144 38"/></svg></div></div></section>
+
+<style>
+.set .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px clamp(32px,5vw,80px);align-items:start}.side{position:sticky;top:24px}.side p{color:var(--dim)}#flake{max-width:300px;margin:18px 0 12px}#flake g{stroke:#3f3f3a;transition:stroke .5s}#flake g.on{stroke:var(--ink)}#flake.all g{stroke:var(--red)}#pt{font-size:19px;font-weight:500}
+ol{list-style:none;margin:0;padding:0}ol>li{display:grid;grid-template-columns:56px minmax(0,1fr);border-top:1px solid var(--ln);padding:26px 0}ol>li:first-child{border:0;padding-top:0}
+.num{font-size:34px;line-height:1;color:var(--dim)}li.ok .num{color:var(--red)}.fig{grid-column:2;max-width:400px;margin-top:16px}
+ol ul{padding-left:1.1em;margin:.6em 0;color:#d5d4ce}ol ul li{margin:.4em 0}ol li ::marker{color:var(--dim)}.who{color:var(--red);font-size:15px;font-weight:500;display:block;margin-top:4px}
+.done{display:inline-flex;gap:12px;align-items:center;min-height:44px;margin-top:8px;cursor:pointer;font-weight:500}.done input{appearance:none;width:26px;height:26px;margin:0;border:1px solid #85847d;border-radius:50%;cursor:pointer}.done input:checked{background:var(--red) radial-gradient(circle,#121211 4px,transparent 5px);border-color:var(--red)}
+summary{cursor:pointer;padding:11px 0;font-weight:500}
+@media(max-width:860px){.set .in{grid-template-columns:minmax(0,1fr)}.side{position:static}#flake{max-width:190px}ol>li{grid-template-columns:40px minmax(0,1fr)}.num{font-size:28px}}
+</style>
+<section class="set" id="steps"><div class="in"><div class="side"><h2>Set up your computer</h2><p>Nine steps. Each one you finish draws the next part of the snowflake.</p><svg id="flake" viewBox="-104 -104 208 208" aria-hidden="true"></svg><div id="pt" aria-live="polite">0 of 9 done</div></div>
+<ol>
+<li><div class="num">1</div><div><h3>Check your computer</h3>
+<div><p>Click <b>Start, Settings, System, About</b>. Look for <b>System type</b>. Nearly every PC says <b>64-bit</b>, and that's the one you want.</p></div>
+<p>Use a real computer. A phone, tablet or Chromebook won't work with these steps.</p><label class="done"><input type="checkbox" id="i1">I know what I have</label></div></li>
+
+<li><div class="num">2</div><div><h3>Install the AxiDraw extensions</h3><span class="who">Grown-up helper</span><p>Extensions are add-ons that teach Inkscape to speak robot. This installer puts them all in the right place.</p>
+<div><p><a class="btn" href="https://cdn.evilmadscientist.com/dl/ad/public/395/AxiDraw_395_Win.exe.zip">Download AxiDraw for Windows</a></p><ul><li>Open your <b>Downloads</b> folder. Right-click the .zip file and choose <b>Extract All</b>.</li><li>Open the new folder and double-click <b>AxiDraw Install.exe</b>. Follow what it says.</li><li>If Windows shows a warning, first check that the file came from the button above. Then let your grown-up decide whether to go on.</li></ul></div>
+<label class="done"><input type="checkbox" id="i2">Extensions installed</label></div></li>
+
+<li><div class="num">3</div><div><h3>Install Inkscape</h3><span class="who">Grown-up helper</span><p>Inkscape is the free drawing program where you make your pictures. Get <b>version 1.4.4</b>. The elves tested that one with your machine, and it works.</p>
+<div><p><a class="btn" href="https://inkscape.org/release/1.4.4/windows/">Get Inkscape for Windows</a></p><ul><li>Pick <b>64-bit</b>, then the <b>MSI</b> installer.</li><li>Open the file you downloaded and keep clicking <b>Next</b>. The usual choices are fine.</li></ul></div>
+<label class="done"><input type="checkbox" id="i3">Inkscape installed</label></div></li>
+
+<li><div class="num">4</div><div><h3>Check that they found each other</h3><p>Open Inkscape. The first time can be slow, so give it a minute. Start a new drawing, then click <b>Extensions</b> in the menu at the top. Look for <b>AxiDraw Control</b>.</p><p>It's there? Skip to step 5. If it's missing, close Inkscape, open it and look again.</p>
+<details><summary>Still missing? Add the extensions by hand</summary><ul>
+<li>Download the <a href="https://cdn.evilmadscientist.com/dl/ad/public/395/AxiDraw_395_Win.zip">Windows extensions .zip</a> and choose Extract All.</li>
+<li>In Inkscape, open <b>Edit, Preferences</b> and click <b>System</b> in the list.</li>
+<li>Find <b>User extensions</b> and click <b>Open</b> beside it.</li><li>Copy <b>everything</b> from inside the unzipped folder into that folder, about 35 items. If it asks, replace the old ones.</li><li>Close Inkscape completely and open it again.</li></ul></details>
+<label class="done"><input type="checkbox" id="i4">I can see AxiDraw Control</label></div></li>
+
+<li><div class="num">5</div><div><h3>Plug in and sort out the driver</h3><p>A driver helps a computer talk to a new gadget. Plug the <b>power adapter</b> into the wall, then the <b>USB cable</b> into your computer.</p>
+<div><p><b>Windows 10 and 11 don't need a separate driver.</b> On Windows 8 or older, the installer from step 2 already added it.</p></div>
+<label class="done"><input type="checkbox" id="i5">Plugged in and connected</label></div></li>
+
+<li class="pic"><div class="num">6</div><div><h3>Tell Inkscape which machine you have</h3><p>Open <b>Extensions, AxiDraw Control</b>. Go to the <b>Options</b> tab, then <b>Config</b>.</p><ul><li>Choose the model that says <b>V3/A3</b>, so it knows about your giant paper.</li><li>Leave the pen-lift servo on <b>Default</b>. That's right for your coreless motor.</li></ul><label class="done"><input type="checkbox" id="i6">Settings chosen</label></div>
+<div class="fig"><svg viewBox="0 0 300 170" role="img" aria-label="Choose model V3/A3 and pen-lift servo Default"><path d="M10 10H290V160H10ZM10 38H290"/><text x="22" y="29">Options: Config</text><text x="22" y="62" class="q">AxiDraw model</text><rect x="22" y="70" width="256" height="26" class="r"/><text x="32" y="88">AxiDraw V3/A3</text><text x="22" y="118" class="q">Pen-lift servo</text><rect x="22" y="126" width="256" height="26" class="r"/><text x="32" y="144">Default</text></svg></div></li>
+
+<li><div class="num">7</div><div><h3>Make the pen holder nod</h3><p>Take the pen out first if there's one in the holder. In AxiDraw Control, open the <b>Setup</b> tab, choose <b>Cycle pen down then up</b> and click <b>Apply</b>. The holder should dip down and pop back up.</p><p>If it nods, all the software works!</p><label class="done"><input type="checkbox" id="i7">It nodded</label></div></li>
+
+<li class="pic"><div class="num">8</div><div><h3>Get the paper and pen ready</h3><ul><li>The pen holder should be at the <b>Home corner</b>, all the way left and all the way back. If it isn't, choose <b>Extensions, AxiDraw Utilities, Disable XY Motors</b>. Then hold the solid metal block behind the pen slide and move it there gently.</li><li>Put the paper's back left corner under the pen holder, <b>wider than it is tall</b>, and tape it down.</li><li>With the holder up, slide in a pen so the tip floats <b>⅛ to ¼ inch</b> above the paper. Tighten the thumbscrew until it's snug.</li><li>Take the cap off!</li></ul><label class="done"><input type="checkbox" id="i8">Paper and pen ready</label></div>
+<div class="fig"><svg viewBox="0 0 300 170" role="img" aria-label="The pen tip floats an eighth to a quarter inch above the paper"><path d="M80 10V100L93 128 106 100V10M80 100H106M62 44H124V72H62ZM20 152H280M20 158H280"/><circle cx="136" cy="58" r="12"/><path class="r" d="M122 128H150M122 152H150M136 128V152"/><text x="160" y="146">⅛ to ¼ inch</text><text x="160" y="63">Thumbscrew</text></svg></div></li>
+
+<li><div class="num">9</div><div><h3>Draw your first picture</h3><ul><li>Download the example pictures from <a href="https://axidraw.com/ex">axidraw.com/ex</a> and unzip them.</li><li>In Inkscape, choose <b>File, Open</b> and pick <b>AxiDraw_First.svg</b>.</li><li>Open <b>Extensions, AxiDraw Control</b>, go to the <b>Plot</b> tab and click <b>Apply</b>.</li></ul><p>Need to stop? Press the <b>pause button on the left end of the machine</b>. To carry on, open the <b>Resume</b> tab and click Apply.</p><label class="done"><input type="checkbox" id="i9">We made a drawing!</label></div></li>
+</ol></div></section>
+
+<style>.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;margin-bottom:36px}.head p{margin:0;color:var(--dim)}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px}.card .art{background:var(--up);padding:12%;border:1px solid transparent}.card:hover .art{border-color:#5a5a54}.card svg{stroke-width:.6}.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:12px}.row h3{margin-right:auto;font-size:18px}.row button{padding:11px 15px}@media(max-width:700px){.head{grid-template-columns:minmax(0,1fr)}}</style>
+<section id="patterns"><div class="in"><div class="head"><h2>Patterns to plot</h2><p>Press Change until you find one you like. Every one is different. Save it, open it in Inkscape and plot it. They're sized for a regular sheet of paper, turned sideways. <span id="msg" aria-live="polite"></span></p></div><div class="cards" id="cards"></div></div></section>
+
+<style>.rl ul{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px;color:var(--dim)}.rl li b{display:block;color:var(--ink);font-size:19px;font-weight:500;border-top:1px solid var(--ln);padding-top:14px;margin-bottom:4px}.fx dl{margin:32px 0 0;columns:2 340px;column-gap:48px}.fx dt{font-size:19px;font-weight:500;break-after:avoid;border-top:1px solid var(--ln);padding-top:14px}.fx dd{margin:4px 0 26px;color:var(--dim);break-inside:avoid}</style>
+<section class="rl"><div class="in"><h2>Workshop rules</h2><ul>
+<li><b>Hands out while it moves</b>Keep fingers, long hair, sleeves and necklaces away from the belt and sliding parts.</li>
+<li><b>A grown-up is nearby</b>Ask one before you turn it on, and don't leave it drawing alone.</li>
+<li><b>Know your pause button</b>Find it on the left end before you start. Anyone can press it at any time.</li>
+<li><b>Warm is fine, hot is not</b>The motors can get warm. If one is too hot to touch, unplug the power and tell a grown-up.</li>
+<li><b>Home before every drawing</b>Back left corner, every time. That stops the arm bumping into its ends.</li>
+<li><b>Caps on at bedtime</b>Take the pen out and put its cap back on when you finish.</li></ul></div></section>
+<section class="fx" id="fixes"><div class="in"><h2>If something goes wrong</h2><dl>
+<dt>The computer can't find the machine</dt><dd>Check the USB cable at both ends, then try a different USB port. Still stuck? Restart the computer with the machine plugged in.</dd>
+<dt>The pen holder won't nod</dt><dd>Check that the power adapter is plugged in, then ask a grown-up to check the small three-wire plug on the left end.</dd>
+<dt>The pen draws lines when it should be up</dt><dd>It's sitting too low. Loosen the thumbscrew and raise it a little.</dd>
+<dt>The lines are faint or have gaps</dt><dd>Scribble on scrap paper to wake the ink up. Then lower the pen a tiny bit, and check that the paper is flat.</dd>
+<dt>It stops before the edge of the big paper</dt><dd>Go back to step 6 and make sure V3/A3 is chosen.</dd>
+<dt>The picture came out sideways</dt><dd>Tall pages are turned sideways automatically. Make your page wider than it is tall in File, Document Properties.</dd></dl><p>The <a href="https://axidraw.com/guide">big instruction book</a> has every last detail for your grown-up.</p></div></section>
+
+<style>.cert .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 48px;align-items:center}.cert label{display:block;margin:20px 0 8px;font-weight:500}.cert input{font:inherit;width:100%;max-width:380px;min-height:48px;background:none;border:0;border-bottom:1px solid #85847d;color:var(--ink);padding:8px 0}.sheet{background:var(--ink);color:var(--bg);padding:clamp(28px,5vw,56px);text-align:center}.sheet svg{width:120px;margin:0 auto 20px;stroke:var(--bg)}.sheet p{margin:.5em auto}#who{font-size:clamp(28px,4vw,42px);font-weight:500;line-height:1.1;letter-spacing:-.02em;overflow-wrap:anywhere}footer{border-top:1px solid var(--ln);padding-block:28px;color:var(--dim)}@media(max-width:760px){.cert .in{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="cert"><div class="in"><div><h2>Claim your certificate</h2><label for="names">Who set up the computer?</label><input id="names" maxlength="60" autocomplete="off" placeholder="Your names"></div><div class="sheet"><svg id="seal" viewBox="-104 -104 208 208" aria-hidden="true"></svg><div id="who">Your names here</div><p id="ct"></p><p><b>North Pole Toy Shop</b></p></div></div></section>
+<footer><div class="in">The AxiDraw Legacy V/3 A/3 North Pole Edition. Merry Christmas!</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),T=Math.PI*2,{sin,cos,sqrt,abs}=Math;
+const rnd=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const six=ls=>{const o=[];for(let i=0;i<6;i++)for(const l of ls)o.push(l.map(([x,y])=>[x*cos(i*T/6)-y*sin(i*T/6),x*sin(i*T/6)+y*cos(i*T/6)]));return o};
+const ring=(n,r,a=0)=>Array.from({length:n+1},(_,i)=>[r*sin(i*T/n+a),-r*cos(i*T/n+a)]);
+const oval=(y,rx,ry)=>Array.from({length:49},(_,i)=>[rx*cos(i*T/48),y+ry*sin(i*T/48)]);
+const vee=(r,l)=>[[-l*.866,-r-l*.5],[0,-r],[l*.866,-r-l*.5]];
+const P={
+Snowflake:r=>{const l=[[[0,0],[0,-97]]],n=4+r()*4|0;for(let i=0;i<n;i++){const y=22+i*(66/n),b=8+r()*20*(1-abs(i/n-.45));l.push(vee(y,b));if(r()>.45)l.push(vee(y+3.5,b*.8))}const o=six(l);for(let i=0,k=1+r()*3|0;i<k;i++)o.push(ring(6,12+i*9+r()*5,r()>.5?T/12:0));return o.concat(six([ring(6,3).map(([x,y])=>[x,y-97])]))},
+Tree:r=>{const o=[],n=16+r()*12|0,tw=r()*3+1,sp=8+r()*8|0;for(let i=1;i<=n;i++){const t=i/n;o.push(oval(-78+t*150,t*62,t*15))}for(let j=0;j<sp;j++)o.push(Array.from({length:50},(_,i)=>{const t=i/49,a=j*T/sp+t*tw;return[t*62*cos(a),-78+t*150+t*15*sin(a)]}));o.push([[-8,87],[-8,97],[8,97],[8,87]],Array.from({length:11},(_,i)=>{const q=i%2?4:10;return[q*sin(i*T/10),-87-q*cos(i*T/10)]}));return o},
+Ornament:r=>{const o=[ring(96,82).map(([x,y])=>[x,y+14])],n=22+r()*14|0,f=2+(r()*6|0),a=2+r()*7,ph=r()*T;for(let i=1;i<n;i++){const l=[],y0=-82+i*164/n;for(let x=-82;x<=82;x+=1.5){const y=y0+a*sin(x/82*f*T/2+ph+i*.25)*cos(y0/82*1.5);if(x*x+y*y<82*82)l.push([x,y+14]);else if(l.length>1){o.push(l.splice(0))}else l.length=0}if(l.length>1)o.push(l)}o.push([[-10,-67],[-10,-78],[10,-78],[10,-67]],ring(24,8).map(([x,y])=>[x,y-87]));return o},
+Star:r=>{const o=[],n=5+r()*4|0,k=12+r()*10|0,q=.28+r()*.3,p=Array.from({length:2*n},(_,i)=>{const R=i%2?97*q:97;return[R*sin(i*T/2/n),-R*cos(i*T/2/n)]});for(let i=0;i<2*n;i++){const a=p[i],b=p[(i+1)%(2*n)];for(let j=0;j<=k;j++){const t=j/k,u=1-t;o.push([[a[0]*t,a[1]*t],[b[0]*u,b[1]*u]])}}o.push([...p,p[0]]);return o},
+Present:r=>{const o=[],w=78,h=50,d=39,y=20,n=[8,12,16].map(k=>k+r()*14|0),F=[[[0,y-h+d],[-w,y-h],[0,h*1.55]],[[0,y-h+d],[w,y-h],[0,h*1.55]],[[-w,y-h],[0,y-h-d],[w,d]]];
+ const at=(f,u,v)=>{const[a,b,c]=F[f];return[a[0]+(b[0]-a[0])*u+c[0]*v,a[1]+(b[1]-a[1])*u+c[1]*v]};
+ for(let f=0;f<3;f++){o.push([at(f,0,0),at(f,1,0),at(f,1,1),at(f,0,1),at(f,0,0)]);for(const u of[.42,.58])o.push([at(f,u,0),at(f,u,1)]);const z=f===2?[[0,.42],[.58,1]]:[[0,1]];if(f===2)for(const u of[.42,.58])o.push([at(f,0,u),at(f,1,u)]);const m=n[f],up=r()>.5;for(const[a,b]of[[0,.42],[.58,1]])for(let i=1;i<m;i++){const t=i/m;if(up&&f<2)o.push([at(f,a+(b-a)*t,0),at(f,a+(b-a)*t,1)]);else if(f<2)o.push([at(f,a,t),at(f,b,t)]);else for(const[c,e]of z)o.push([at(f,a+(b-a)*t,c),at(f,a+(b-a)*t,e)])}}
+ for(const s of[-1,1])for(let k=3;k<8;k++)o.push(Array.from({length:33},(_,i)=>{const a=i*T/32,g=k*5.4;return[s*g*(1-cos(a))/1.5,-30-g*.55*sin(a)-g*.3*(1-cos(a))]}));return o},
+'Snow globe':r=>{const o=[ring(96,76).map(([x,y])=>[x,y-18])],a=6+r()*10,f=1+r()*2,ph=r()*T;for(let i=0;i<16;i++){const l=[];for(let x=-76;x<=76;x+=1.5){const y=14+i*4+a*(1-i/16)*sin(x/76*f*3+ph+i*.12);if(x*x+y*y<74*74)l.push([x,y-18])}if(l.length>1)o.push(l)}
+ const pine=(x,b,s)=>{for(let i=1;i<=7;i++){const q=i/7*s*.42;o.push([[x-q,b-s+i/7*s*.86],[x,b-s+i/7*s*.86-q*.7],[x+q,b-s+i/7*s*.86]])}o.push([[x,b-s],[x,b]])};pine(-24+r()*12,-4,34+r()*12);pine(18+r()*14,-4,24+r()*14);
+ for(let i=0;i<26;i++){const g=r()*T,q=sqrt(r())*66,x=q*cos(g),y=q*sin(g)-18;if(y<-26)o.push(ring(8,.8+r()*1.2).map(([u,v])=>[u+x,v+y]))}o.push([[-50,41],[-62,80],[62,80],[50,41]],[[-59,70],[59,70]],[[-66,80],[-66,92],[66,92],[66,80],[-66,80]]);return o}};
+const names=Object.keys(P),d=(l,k=1,x=0,y=0)=>'M'+l.map(p=>(p[0]*k+x).toFixed(1)+' '+(p[1]*k+y).toFixed(1)).join('L');
+
+const L=[[...six([[[0,0],[0,-14]]])],[ring(6,14)],six([[[0,-14],[0,-40]]]),six([vee(22,13)]),[ring(6,40,T/12)],six([[[0,-40],[0,-72]],vee(46,16)]),six([vee(56,22)]),six([[[0,-72],[0,-96]],vee(72,15)]),six([vee(84,9),ring(6,4).map(([x,y])=>[x,y-98])])];
+$('flake').innerHTML=L.map(g=>`<g><path d="${g.map(l=>d(l)).join('')}"/></g>`).join('');$('seal').innerHTML=L.map(g=>`<path stroke-width="2" d="${g.map(l=>d(l)).join('')}"/>`).join('');
+const get=k=>{try{return localStorage.getItem('np-'+k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem('np-'+k,v)}catch{}};
+const bx=[1,2,3,4,5,6,7,8,9].map(n=>$('i'+n));
+const show=()=>{const n=bx.filter(b=>b.checked).length,all=n===9;$('pt').textContent=all?'All 9 done. Hooray!':n+' of 9 done';[...$('flake').children].forEach((g,i)=>g.classList.toggle('on',i<n));$('flake').classList.toggle('all',all);bx.forEach(b=>b.closest('li').classList.toggle('ok',b.checked));$('who').textContent=$('names').value.trim()||'Your names here';$('ct').textContent=all?'Drawing Machine Captain':9-n+(n===8?' step':' steps')+' to go until Drawing Machine Captain'};
+bx.forEach(b=>{b.checked=get(b.id)==='1';b.addEventListener('change',()=>{put(b.id,b.checked?'1':'0');show()})});$('names').value=get('names')||'';$('names').addEventListener('input',()=>{put('names',$('names').value);show()});show();
+
+const framed=(()=>{try{return self!==top}catch{return true}})(),S=names.map((_,i)=>7+i*13);
+$('cards').innerHTML=names.map((n,i)=>`<div class="card"><div class="art"><svg id="c${i}" viewBox="-104 -104 208 208" role="img" aria-label="${n} pattern"></svg></div><div class="row"><h3>${n}</h3><button data-n="${i}" aria-label="Change ${n}">Change</button><button data-s="${i}" aria-label="${framed?'Copy':'Save'} ${n}">${framed?'Copy SVG':'Save'}</button></div></div>`).join('');
+const card=i=>{$('c'+i).innerHTML=`<path d="${P[names[i]](rnd(S[i])).map(l=>d(l)).join('')}"/>`};names.forEach((_,i)=>card(i));
+$('cards').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.n){S[b.dataset.n]=Math.random()*1e9|0;card(+b.dataset.n);return}
+ const i=+b.dataset.s,v=`<svg xmlns="http://www.w3.org/2000/svg" width="11in" height="8.5in" viewBox="0 0 279.4 215.9"><g fill="none" stroke="#000" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round">${P[names[i]](rnd(S[i])).map(l=>`<path d="${d(l,.92,139.7,107.95)}"/>`).join('')}</g></svg>`;
+ if(framed){try{await navigator.clipboard.writeText(v);$('msg').textContent=names[i]+' copied.'}catch{$('msg').textContent='Copying was blocked here.'}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'image/svg+xml'}));a.download=names[i].replace(' ','-')+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);$('msg').textContent=names[i]+' saved to your Downloads folder.'});
+
+const NS='http://www.w3.org/2000/svg',ink=$('ink'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,home=[170,110];
+let q=[],k=0,j=0,pos=home,run=true,last=0,cur=null,sp=300,wait=0,who=0;
+const place=()=>{$('car').setAttribute('transform',`translate(${pos[0].toFixed(1)} 0)`);$('arm').setAttribute('transform',`translate(0 ${pos[1].toFixed(1)})`)};
+const load=()=>{const s=who?Math.random()*1e9|0:7;q=P[names[who%names.length]](rnd(s)).map(l=>l.map(([x,y])=>[480+x*1.75,295+y*1.75]));who++;ink.replaceChildren();k=j=0;cur=null;wait=0;let t=0;q.forEach((l,n)=>{for(let i=1;i<l.length;i++)t+=Math.hypot(l[i][0]-l[i-1][0],l[i][1]-l[i-1][1])});sp=t/15;if(still){ink.innerHTML=`<path d="${q.map(l=>d(l)).join('')}"/>`;pos=home}place()};
+const step=(t,m)=>{const x=t[0]-pos[0],y=t[1]-pos[1],l=Math.hypot(x,y);if(l<=m){pos=t;return m-l}pos=[pos[0]+x/l*m,pos[1]+y/l*m];return-1};
+const tick=t=>{const dt=Math.min(50,t-last)/1000;last=t;if(run){let m=sp*dt;
+ while(m>0&&k<q.length){const l=q[k];if(!cur){const u=step(l[0],m*4);if(u<0){m=0;break}m=u/4;cur=document.createElementNS(NS,'path');ink.append(cur);j=1}
+  else{const u=step(l[j],m);cur.setAttribute('d',d([...l.slice(0,j),pos]));if(u<0){m=0;break}m=u;if(++j>=l.length){k++;cur=null}}}
+ if(k>=q.length){step(home,700*dt);wait+=dt;if(wait>5)load()}place()}requestAnimationFrame(tick)};
+$('again').addEventListener('click',()=>{run=true;$('pause').textContent='Pause';load()});$('pause').addEventListener('click',()=>{run=!run;$('pause').textContent=run?'Pause':'Resume'});
+load();if(still)$('pause').hidden=true;else requestAnimationFrame(tick);
+}
+</script></body></html>
